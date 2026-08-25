@@ -1,0 +1,69 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "ImperialStay - Enterprise Luxury Hotel ERP REST API",
+    "version": "1.0.0",
+    "description": "Production Open API specification for ImperialStay Luxury Hotel Management System. Features JWT Authentication, 13 User Roles RBAC, Room Inventory, Bookings Engine, Customer CRM, HR & Payroll, Housekeeping, Maintenance, POS Dining, Inventory Stock Control, Billing & Invoices, Audit Logs, and Real-Time WebSockets."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000/api/v1",
+      "description": "Development Server"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "API Health Status Check",
+        "responses": {
+          "200": {
+            "description": "API status operational"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "User Authentication & JWT Token Issuance",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" },
+                  "role": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login Successful" }
+        }
+      }
+    },
+    "/rooms": {
+      "get": {
+        "summary": "Get Luxury Rooms Inventory",
+        "responses": { "200": { "description": "Rooms list retrieved" } }
+      },
+      "post": {
+        "summary": "Create New Luxury Room Suite",
+        "responses": { "201": { "description": "Room created" } }
+      }
+    },
+    "/bookings": {
+      "get": {
+        "summary": "Get Reservations Register",
+        "responses": { "200": { "description": "Bookings list retrieved" } }
+      },
+      "post": {
+        "summary": "Create Reservation",
+        "responses": { "201": { "description": "Booking created" } }
+      }
+    }
+  }
+}
